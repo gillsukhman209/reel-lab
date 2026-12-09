@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Reel Lab</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:#111;color:#ddd;font:15px -apple-system,system-ui,sans-serif;text-align:center}a{color:#8ab4ff}</style>
+</head><body><div id="m">Opening Reel Lab…</div>
+<script>
+// The address of the Mac's tunnel changes; the Mac writes the current one to link.txt in this repo.
+// Read it from the GitHub API first (not cached), then from this site (cached up to ~10 min).
+(async () => {
+  const ok = u => /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(u);
+  const tries = [
+    () => fetch('https://api.github.com/repos/gillsukhman209/reel-lab/contents/link.txt?t=' + Date.now(), { headers: { Accept: 'application/vnd.github.raw' }, cache: 'no-store' }),
+    () => fetch('link.txt?t=' + Date.now(), { cache: 'no-store' }),
+  ];
+  for (const t of tries) {
+    try { const r = await t(); if (!r.ok) continue; const u = (await r.text()).trim();
+      if (ok(u)) { location.replace(u.replace(/\/$/, '') + '/' + location.hash); return; } } catch {}
+  }
+  document.getElementById('m').innerHTML = 'Reel Lab is offline right now (the Mac may be asleep). <a href="">Try again</a>';
+})();
+</script></body></html>

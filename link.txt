@@ -1,1 +1,1 @@
-https://actively-pts-banana-wider.trycloudflare.com
+https://api.trycloudflare.com

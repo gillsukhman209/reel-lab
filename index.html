@@ -7,7 +7,7 @@
 // The address of the Mac's tunnel changes; the Mac writes the current one to link.txt in this repo.
 // Read it from the GitHub API first (not cached), then from this site (cached up to ~10 min).
 (async () => {
-  const ok = u => /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(u);
+  const ok = u => !/^https:\/\/api\./.test(u) && /^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(u);
   const tries = [
     () => fetch('https://api.github.com/repos/gillsukhman209/reel-lab/contents/link.txt?t=' + Date.now(), { headers: { Accept: 'application/vnd.github.raw' }, cache: 'no-store' }),
     () => fetch('link.txt?t=' + Date.now(), { cache: 'no-store' }),
